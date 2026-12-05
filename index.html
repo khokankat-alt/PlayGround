@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101114" />
+  <title>APEX / NIGHT SHIFT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Apex home"><span class="brand-mark">A</span><span>APEX<span class="brand-slash">/</span></span></a>
+      <div class="season-tag"><span class="live-dot"></span> SEASON 04 <span class="tag-divider">/</span> AFTER DARK</div>
+      <div class="top-actions"><button class="sound-toggle" id="soundToggle" aria-label="Toggle sound"><span class="sound-bars"><i></i><i></i><i></i></span><span id="soundLabel">SOUND ON</span></button><button class="icon-button" id="helpBtn" aria-label="How to play">?</button></div>
+    </header>
+
+    <main>
+      <section class="intro-row">
+        <div class="intro-copy"><div class="eyebrow"><span class="eyebrow-line"></span> MIDNIGHT CIRCUIT · STAGE 01</div><h1>NIGHT <span>SHIFT</span><sup>™</sup></h1><p>One road. No rules. Make the dark yours.</p></div>
+        <div class="best-chip"><span class="best-icon">✳</span><div><span class="micro-label">PERSONAL BEST</span><strong id="bestScore">000,000</strong></div><span class="best-unit">PTS</span></div>
+      </section>
+
+      <section class="game-layout" aria-label="Motorcycle racing game">
+        <div class="game-column">
+          <div class="race-frame" id="raceFrame">
+            <div class="frame-topline"><span><b class="live-dot"></b> LIVE FEED</span><span class="track-id">CIRCUIT 01 <i>—</i> THE COAST</span><span class="race-state" id="raceState">READY</span></div>
+            <div class="canvas-wrap"><canvas id="gameCanvas" aria-label="Motorcycle race game"></canvas>
+              <div class="start-screen" id="startScreen">
+                <div class="start-stamp">ARCADE<br>RUN 01</div>
+                <div class="start-content"><div class="start-kicker">THE CITY DOESN'T SLEEP</div><h2>OWN THE<br><em>NIGHT.</em></h2><p>Dodge the traffic. Chase the horizon.<br>60 seconds to make your mark.</p><button class="start-button" id="startBtn"><span>START YOUR ENGINE</span><span class="button-arrow">↗</span></button><div class="start-hint">PRESS <kbd>ENTER</kbd> TO RIDE</div></div>
+                <div class="start-coordinate">34°03' N<br>118°14' W</div>
+              </div>
+              <div class="pause-screen hidden" id="pauseScreen"><div class="pause-icon">Ⅱ</div><h2>RIDE PAUSED</h2><p>Catch your breath. The night can wait.</p><button class="resume-button" id="resumeBtn">RESUME RIDE <span>→</span></button></div>
+              <div class="finish-screen hidden" id="finishScreen"><div class="finish-label">RUN COMPLETE</div><h2 id="finishTitle">NICE LINE.</h2><div class="finish-score" id="finishScore">000,000</div><div class="finish-caption">TOTAL POINTS</div><button class="start-button replay-button" id="replayBtn"><span>RIDE AGAIN</span><span class="button-arrow">↻</span></button></div>
+              <div class="mobile-controls" aria-label="Touch steering controls"><button id="leftTouch" aria-label="Steer left">‹</button><button id="boostTouch" aria-label="Boost">⚡</button><button id="rightTouch" aria-label="Steer right">›</button></div>
+            </div>
+            <div class="frame-bottomline"><span><i class="tiny-square"></i> 2.4 KM OF OPEN ROAD</span><span>NO BRAKES. NO BACKUP.</span><span>V 1.04.28</span></div>
+          </div>
+          <div class="below-game"><div class="objective"><span class="objective-mark">01</span><div><strong>THE OBJECTIVE</strong><span>Stay alive. Pass close. Score big.</span></div></div><div class="key-guide"><span class="key-group"><kbd>←</kbd><kbd>→</kbd><span>STEER</span></span><span class="key-group"><kbd>SPACE</kbd><span>NITRO</span></span><span class="key-group"><kbd>P</kbd><span>PAUSE</span></span></div></div>
+        </div>
+
+        <aside class="telemetry">
+          <div class="telemetry-head"><span>RIDER TELEMETRY</span><span class="telemetry-code">#A01</span></div>
+          <div class="score-panel"><div class="micro-label">CURRENT SCORE <span class="score-flash" id="scoreFlash">+0</span></div><div class="score-number" id="scoreDisplay">000<span>,</span>000</div><div class="score-progress"><span id="scoreProgress"></span></div><div class="score-meta"><span>STAGE 01</span><span id="stageTarget">NEXT: 10,000</span></div></div>
+          <div class="telemetry-grid">
+            <div class="telemetry-stat speed-stat"><div class="stat-top"><span>SPEED</span><span class="stat-indicator"></span></div><div class="speed-reading"><strong id="speedDisplay">000</strong><span>KM/H</span></div><div class="speed-meter"><span id="speedMeter"></span></div></div>
+            <div class="telemetry-stat time-stat"><div class="stat-top"><span>TIME LEFT</span><span class="time-icon">◷</span></div><div class="time-reading" id="timeDisplay">60<span>.0</span></div><div class="time-sub">SECONDS TO SUNRISE</div></div>
+          </div>
+          <div class="nitro-panel"><div class="nitro-head"><span><i>⚡</i> NITRO RESERVE</span><span id="nitroPercent">100%</span></div><div class="nitro-track"><span id="nitroFill"></span><i id="nitroGlint"></i></div><div class="nitro-foot"><span>HOLD SPACE / ⚡</span><span>RECHARGES ON ROAD</span></div></div>
+          <div class="ride-card"><div class="ride-card-top"><span>YOUR MACHINE</span><span class="ride-status"><i></i> TUNED</span></div><div class="bike-badge"><div class="bike-icon"><span class="bike-wheel back"></span><span class="bike-wheel front"></span><span class="bike-body"></span><span class="bike-light"></span></div><div class="bike-name">VORTEX <b>900R</b><span>SUPERSPORT / 2026</span></div><div class="bike-number">09</div></div><div class="ride-specs"><span>POWER <b>198 HP</b></span><span>WEIGHT <b>187 KG</b></span><span>CLASS <b>STREET</b></span></div></div>
+          <div class="tip-card"><span class="tip-asterisk">✳</span><p><b>RIDE CLOSE.</b> Near misses earn a serious score multiplier.</p></div>
+        </aside>
+      </section>
+      <footer class="page-footer"><span>© APEX MOTOR CLUB 2026</span><span>BUILT FOR THE FEELING BETWEEN GEARS <b>✳</b></span><span>PLAY LOUD. RIDE SAFE.</span></footer>
+    </main>
+    <div class="help-modal hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="help-card"><button class="help-close" id="helpClose" aria-label="Close">×</button><div class="eyebrow">RIDER BRIEFING</div><h2 id="helpTitle">THE ROAD IS YOURS.</h2><p>Survive the 60-second run and score as much as you can. Traffic gets faster the longer you ride.</p><div class="help-row"><kbd>←</kbd><kbd>→</kbd><span>Steer through three lanes</span></div><div class="help-row"><kbd>SPACE</kbd><span>Hold to burn nitro and surge ahead</span></div><div class="help-row"><kbd>P</kbd><span>Pause or resume the race</span></div><div class="help-note">Close passes score bonus points. Crashes cost speed, time, and your multiplier.</div><button class="start-button help-ok" id="helpOk"><span>GOT IT, LET'S RIDE</span><span class="button-arrow">↗</span></button></div></div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
